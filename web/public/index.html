@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solix Bot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+      <div class="grain"></div>
+    </div>
+
+    <main class="wrap">
+      <header class="hero">
+        <div class="badge">Solix</div>
+        <h1>Bot Control</h1>
+        <p class="sub">
+          A tiny dashboard served by the bot. It reads from the same SQLite DB and talks to the bot over
+          <span class="mono">/api/*</span>.
+        </p>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <div class="cardTitle">Status</div>
+          <div class="statusRow">
+            <div class="dot" id="dot"></div>
+            <div>
+              <div class="statusMain" id="statusMain">Loading…</div>
+              <div class="statusMeta" id="statusMeta"></div>
+            </div>
+          </div>
+          <div class="kv">
+            <div class="k">Ping</div>
+            <div class="v" id="ping">-</div>
+            <div class="k">Guilds</div>
+            <div class="v" id="guilds">-</div>
+            <div class="k">Uptime</div>
+            <div class="v" id="uptime">-</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardTitle">Admin Token</div>
+          <p class="muted">
+            If <span class="mono">WEB_ADMIN_TOKEN</span> is set, the reminders API needs
+            <span class="mono">Authorization: Bearer …</span>.
+          </p>
+          <div class="row">
+            <input
+              id="token"
+              type="password"
+              placeholder="Paste token (stored in this browser)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="saveToken">Save</button>
+          </div>
+          <div class="row">
+            <button class="ghost" id="clearToken">Clear</button>
+            <button id="refresh">Refresh</button>
+          </div>
+          <div class="hint" id="tokenHint"></div>
+        </div>
+
+        <div class="card wide">
+          <div class="cardTitle">Upcoming Reminders</div>
+          <div class="row">
+            <label class="chip">
+              <input type="radio" name="delivered" value="false" checked />
+              Pending
+            </label>
+            <label class="chip">
+              <input type="radio" name="delivered" value="true" />
+              Delivered
+            </label>
+            <label class="chip">
+              <input type="radio" name="delivered" value="" />
+              All
+            </label>
+            <div class="spacer"></div>
+            <select id="limit">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+          <div class="table" id="reminders"></div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span class="mono">WEB_ENABLED=true</span> and <span class="mono">WEB_PORT=3000</span> to run locally.
+      </footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+
